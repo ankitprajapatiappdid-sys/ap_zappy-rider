@@ -15,7 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _navigateToNextScreen() async {
     await Future.delayed(Duration(seconds: 2),(){
-      Get.to(OnboardingScreen());
+      Navigator.push(context, MaterialPageRoute(builder: (_)=> OnboardingScreen()));
     });
 
   }

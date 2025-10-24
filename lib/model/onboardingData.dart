@@ -1,29 +1,29 @@
 class OnboardingPageData {
-  final String imagePath;
+  final String image;
   final String title;
-  final String description;
+  final String desc;
 
   OnboardingPageData({
-    required this.imagePath,
+    required this.image,
     required this.title,
-    required this.description,
+    required this.desc,
   });
 }
 
 List<OnboardingPageData> onboardingPages = [
   OnboardingPageData(
-    imagePath: 'assets/OBJECTS.PNG',
+    image: 'assets/onboarding1.png',
     title: 'Accept Orders Easily',
-    description: 'Get instant order notifications and accept deliveries with just one tap. Stay connected with nearby restaurants effortlessly.',
+    desc: 'Get instant order notifications and accept deliveries with just one tap.\n Stay connected with nearby restaurants effortlessly.',
   ),
   OnboardingPageData(
-    imagePath: 'assets/OBJECTS2.PNG',
+    image: 'assets/onboarding2.png',
     title: 'Fast & Reliable Deliveries',
-    description: 'Navigate with accurate maps and deliver food on time. Happy customers mean more earnings for you',
+    desc: 'Navigate with accurate maps \nand deliver food on time.\n Happy customers mean more \nearnings for you.',
   ),
   OnboardingPageData(
-    imagePath: 'assets/OBJECTS3.PNG',
+    image: 'assets/onboarding3.png',
     title: 'Earn More, Grow More',
-    description: 'Complete more deliveries, unlock incentives, and maximize your income while working on your own schedule.',
+    desc: 'Complete more deliveries, unlock incentives, and maximize your\n income while working on your own schedule.',
   ),
 ];
