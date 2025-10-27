@@ -37,6 +37,7 @@ class _PickUpScreenState extends State<PickUpScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(
           centerTitle: true,
           leading: Padding(

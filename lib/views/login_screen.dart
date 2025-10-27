@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:zappy_rider_demo/widgets/custom_button.dart';
 import '../utils/colorScheme.dart';
@@ -21,21 +23,26 @@ class _LoginScreenState extends State<LoginScreen> {
 
 
   void nextPage(){
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => OtpScreen(
-          phoneNumber: _phoneController.text,
+    if(_phoneController.text.length ==10){
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => OtpScreen(
+            phoneNumber: _phoneController.text,
+          ),
         ),
-      ),
-    );
+      );
+    }else{
+      Get.snackbar("Mobile Number", "Please enter correct mobile number");
+    }
+
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        physics: NeverScrollableScrollPhysics(),
+        physics: ClampingScrollPhysics(),
         child: Column(
           children: [
             Image.asset(
@@ -70,13 +77,18 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   SizedBox(height: 25.h),
                   TextField(
+                    maxLength: 10,
                     style: GoogleFonts.sourceSans3(color: Colors.black, fontSize: 16.sp),
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
                     decoration: InputDecoration(
+
                       labelText: "Mobile Number",
                       labelStyle: GoogleFonts.sourceSans3(color: mColor.mainColor, fontSize: 16.sp),
-                      hintText: "9876543210",
+                      hintText: "Enter mobile number",
                       hintStyle: GoogleFonts.sourceSans3(color: Colors.black54, fontSize: 16.sp),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8.r),

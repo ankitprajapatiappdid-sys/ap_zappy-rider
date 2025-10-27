@@ -9,8 +9,8 @@ import 'package:zappy_rider_demo/widgets/custom_bottom_navbar.dart';
 
 class MainHome extends StatelessWidget {
   MainHome({super.key});
+  final NavigationController navController=Get.find<NavigationController>();
 
-  final NavigationController navController = Get.put(NavigationController());
 
   final List<Widget> pages = [
     const Dashboard(),

@@ -5,8 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sliding_action_button/sliding_action_button.dart';
 import 'package:zappy_rider_demo/controllers/navigation_controller.dart';
 import 'package:zappy_rider_demo/utils/colorScheme.dart';
+import 'package:zappy_rider_demo/views/pick_up_screen.dart';
 
+import '../controllers/trip_data_controller.dart';
 import '../main.dart';
+import 'create_trip.dart';
 
 
 
@@ -20,8 +23,9 @@ class Dashboard extends StatefulWidget {
 
 
 class _DashboardState extends State<Dashboard> {
-  final NavigationController nacController=Get.find<NavigationController>();
+  final NavigationController navController=Get.find<NavigationController>();
   final AppColorScheme mColor = AppColorScheme();
+  final TripDataController tripDataController=Get.put(TripDataController());
 
   bool punchIn = false;
   int _selectedTripCard = -1; // <-- Track selected card
@@ -213,13 +217,18 @@ class _DashboardState extends State<Dashboard> {
                     fontSize: 20.sp,
                   ),
                 ),
-                Text(
-                  "View More",
-                  style: GoogleFonts.sourceSans3(
-                    decoration: TextDecoration.underline,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xff737272),
+                GestureDetector(
+                  onTap: (){
+                    navController.changeTabIndex(1);
+                  },
+                  child: Text(
+                    "View More",
+                    style: GoogleFonts.sourceSans3(
+                      decoration: TextDecoration.underline,
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xff737272),
+                    ),
                   ),
                 ),
               ],
@@ -238,37 +247,42 @@ class _DashboardState extends State<Dashboard> {
               ),
               itemBuilder: (context, index) {
                 final data = dashboardData[index];
-                return Column(
-                  children: [
-                    Container(
-                      width: 100,
-                      height: 100,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.grey[200],
-                        image: DecorationImage(
-                            image: AssetImage(data["Image"]!),
-                            fit: BoxFit.cover),
-                        boxShadow: [
-                          BoxShadow(
-                              offset: const Offset(0.5, 0.5),
-                              color: Colors.grey.shade100,
-                              spreadRadius: 3)
-                        ],
+                return GestureDetector(
+                  onTap: (){
+                    Get.to(CreateTrip(pImg: "${data["Image"]}",pName: "${data["name"]}"));
+                  },
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.grey[200],
+                          image: DecorationImage(
+                              image: AssetImage(data["Image"]!),
+                              fit: BoxFit.cover),
+                          boxShadow: [
+                            BoxShadow(
+                                offset: const Offset(0.5, 0.5),
+                                color: Colors.grey.shade100,
+                                spreadRadius: 3)
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10,),
-                    Text(
-                      data["name"]!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.sourceSans3(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
+                      SizedBox(height: 10,),
+                      Text(
+                        data["name"]!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.sourceSans3(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 );
               },
             ),
@@ -278,22 +292,22 @@ class _DashboardState extends State<Dashboard> {
               circleSlidingButtonSize: 47,
               leftEdgeSpacing: 10,
               rightEdgeSpacing: 10,
-              initialSlidingActionLabel: nacController.punchIn.value ? 'Slide to Punch Out':'Slide to Punch In',
+              initialSlidingActionLabel: navController.punchIn.value ? 'Slide to Punch Out':'Slide to Punch In',
               finalSlidingActionLabel: 'Slide to Punch Out',
 
               circleSlidingButtonIcon: Icon(
                 Icons.arrow_forward_ios,
-                color: nacController.punchIn.value ? Colors.red: Colors.green,
+                color: navController.punchIn.value ? Colors.red: Colors.green,
               ),
-              parentBoxBackgroundColor:nacController.punchIn.value ? Colors.red: Colors.green,
+              parentBoxBackgroundColor:navController.punchIn.value ? Colors.red: Colors.green,
               parentBoxDisableBackgroundColor: Colors.grey,
               circleSlidingButtonBackgroundColor: Colors.white,
               isEnable: true,
               onSlideActionCompleted: () {
-                nacController.punchIn.value=!nacController.punchIn.value;
+                navController.punchIn.value=!navController.punchIn.value;
               },
               onSlideActionCanceled: () {
-                nacController.punchIn.value=!nacController.punchIn.value;
+                navController.punchIn.value=!navController.punchIn.value;
               },
             )),
             SizedBox(height: 20.h,)
